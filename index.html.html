@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7a8cc">
+<title>寶鼻與犬犬歡慶一週年</title>
+<style>
+  :root { --pink:#ed3b91; --deep:#9f1e5b; --ink:#342333; --cream:#fff8fc; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; min-height:100%; }
+  body {
+    min-height:100svh; display:grid; place-items:center; padding:18px;
+    color:var(--ink); font-family:ui-rounded,"Arial Rounded MT Bold","Noto Sans TC",system-ui,sans-serif;
+    background-color:#f6a8cb;
+    background-image:
+      linear-gradient(45deg,rgba(255,255,255,.13) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.13) 75%),
+      linear-gradient(45deg,rgba(255,255,255,.13) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.13) 75%),
+      radial-gradient(ellipse at 15% 100%,#ffe0ee 0 13%,transparent 13.5%),
+      radial-gradient(ellipse at 85% 100%,#ffe0ee 0 16%,transparent 16.5%),
+      linear-gradient(160deg,#f8b7d4,#ee83b7);
+    background-size:24px 24px,24px 24px,100% 100%,100% 100%,100% 100%;
+    background-position:0 0,12px 12px,center,center,center;
+    overflow-x:hidden;
+  }
+  .game {
+    width:min(100%,520px); min-height:min(780px, calc(100svh - 36px));
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:28px 20px 26px; position:relative; text-align:center;
+    border:4px solid #a92566; border-radius:22px;
+    background:rgba(255,239,248,.78);
+    box-shadow:0 9px 0 #a92566,0 18px 35px rgba(100,20,60,.2),inset 0 0 0 5px rgba(255,255,255,.75);
+  }
+  .game:before { content:""; position:absolute; inset:9px; border:2px dashed rgba(169,37,102,.28); border-radius:13px; pointer-events:none; }
+  .sticker {
+    width:174px; height:174px; display:grid; place-items:center; position:relative;
+    background:#fffafd; border:4px solid #a92566; border-radius:22px;
+    box-shadow:0 7px 0 #a92566, inset 0 0 0 5px #f7c8de;
+    margin:0 auto 24px; font-size:105px; line-height:1;
+  }
+  .sticker:after { content:"♥"; position:absolute; right:-12px; top:-15px; color:#ed3b91; font-size:35px; text-shadow:2px 2px white; transform:rotate(15deg); }
+  .tiny { font-size:12px; letter-spacing:2px; color:#a52a66; margin-top:5px; font-weight:900; }
+  h1 { margin:0; font-family:Georgia,serif; font-size:clamp(42px,12vw,66px); letter-spacing:5px; color:#c12670; text-shadow:3px 3px 0 white,-1px -1px 0 white; }
+  .question { margin:10px 0 28px; font-size:clamp(18px,5vw,22px); font-weight:800; }
+  .buttons { width:100%; min-height:90px; display:flex; align-items:center; justify-content:center; gap:18px; position:relative; }
+  button {
+    border:0; font:inherit; font-weight:1000; cursor:pointer; touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .yes {
+    color:white; background:#e91e83; border:4px solid white; outline:4px solid #a92566;
+    border-radius:13px; padding:16px 34px; font-size:clamp(30px,8vw,42px);
+    box-shadow:0 8px 0 #9e1d59,0 12px 0 #f6a8cb; text-shadow:2px 2px #a92566;
+    transform:translateY(-3px); transition:transform .12s,filter .12s;
+  }
+  .yes:active { transform:translateY(3px); filter:brightness(1.08); }
+  .no {
+    color:#9f245e; background:#ffe7f2; border:3px solid #b52c6d; border-radius:12px;
+    padding:12px 24px; font-size:19px; box-shadow:0 5px 0 #a92566;
+    position:relative; z-index:2; transition:left .18s,top .18s,transform .18s;
+  }
+  .hint { font-size:13px; color:#9e3c6c; margin-top:25px; min-height:22px; }
+  .footer { margin-top:24px; color:#a33b6b; font-size:11px; letter-spacing:1px; }
+  .hidden { display:none !important; }
+  .success-icon { font-size:90px; margin:0 0 10px; animation:bounce 1s infinite alternate; }
+  .success-title { font-size:clamp(28px,8vw,42px); color:#c12670; margin:0 0 12px; font-weight:1000; }
+  .success-copy { line-height:1.8; font-size:17px; margin:0 0 24px; }
+  .date-btn {
+    display:inline-block; text-decoration:none; color:white; background:#e91e83;
+    border:4px solid white; outline:3px solid #a92566; border-radius:13px;
+    padding:15px 22px; font-size:19px; font-weight:1000;
+    box-shadow:0 7px 0 #9e1d59; text-shadow:1px 1px #9e1d59;
+  }
+  .small-note { font-size:12px; color:#98416a; margin-top:19px; }
+  .sparkle { position:absolute; color:#fff; font-size:22px; animation:twinkle 1.5s infinite alternate; pointer-events:none; }
+  .s1 { left:8%; top:16%; } .s2 { right:9%; top:30%; animation-delay:.5s; } .s3 { left:13%; bottom:17%; animation-delay:.8s; }
+  @keyframes bounce { to { transform:translateY(-9px) rotate(5deg); } }
+  @keyframes twinkle { to { transform:scale(1.5) rotate(25deg); opacity:.55; } }
+  @media (max-height:650px) { .game{min-height:unset;padding:20px 16px}.sticker{width:125px;height:125px;font-size:76px;margin-bottom:15px}.question{margin-bottom:14px}.footer{margin-top:12px} }
+</style>
+</head>
+<body>
+<main class="game">
+  <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span><span class="sparkle s3">✦</span>
+  <section id="page1">
+    <div class="sticker" aria-label="可愛白貓">🐱</div>
+    <div class="tiny">OUR FIRST ANNIVERSARY</div>
+    <h1 style="font-family:inherit;letter-spacing:1px;font-size:clamp(30px,8vw,43px);line-height:1.35;">寶鼻與犬犬<br>歡慶一週年</h1>
+    <p class="question">準備好一起慶祝了嗎？</p>
+    <div class="buttons" id="buttonArea">
+      <button class="yes" id="yesBtn">YES ✦</button>
+      <button class="no" id="noBtn">NO</button>
+    </div>
+    <p class="hint" id="hint">這麼重要的日子，當然要一起過 ♡</p>
+  </section>
+
+  <section id="page2" class="hidden">
+    <div class="sticker" aria-label="浪漫約會">💗</div>
+    <div class="tiny">A ROMANTIC DATE</div>
+    <h2 class="success-title" style="font-size:clamp(27px,7vw,38px);line-height:1.5;">油頭皮皮與胖嘟嘟土撥鼠的浪漫約會</h2>
+    <p class="success-copy">一週年限定行程，<br>當然要安排一場好好吃飯的約會 ♡</p>
+    <button class="yes" id="nextBtn" style="font-size:22px;">繼續前進 ✦</button>
+  </section>
+
+  <section id="page3" class="hidden">
+    <div class="success-icon">🍽️</div>
+    <div class="tiny">OUR ANNIVERSARY DINNER</div>
+    <h2 class="success-title">約會的最後一站</h2>
+    <p class="success-copy">把胃準備好，<br>一起創造一週年的美好回憶吧！</p>
+    <a class="date-btn" href="https://inline.app/booking/-Mgov9k1f3IieP-N0s8_:inline-live-2?language=zh-tw" target="_blank" rel="noopener noreferrer">一起吃胖胖！ →</a>
+    <p class="small-note">點擊按鈕，前往餐廳官方訂位頁面</p>
+  </section>
+  <div class="footer">MADE WITH ♡ JUST FOR YOU</div>
+</main>
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const hint = document.getElementById('hint');
+  const page1 = document.getElementById('page1');
+  const page2 = document.getElementById('page2');
+  const page3 = document.getElementById('page3');
+  const area = document.getElementById('buttonArea');
+  const messages = ['再想一下嘛 🥺','一週年耶，不可以拒絕！','這個選項是不是按錯了？','拜託拜託 ♡','今天只能選 YES！'];
+  let count = 0;
+
+  function dodge() {
+    const bounds = area.getBoundingClientRect();
+    const btn = noBtn.getBoundingClientRect();
+    const maxX = Math.max(0, (bounds.width - btn.width) / 2);
+    const maxY = 48;
+    const x = (Math.random() * 2 - 1) * maxX;
+    const y = (Math.random() * 2 - 1) * maxY;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    hint.textContent = messages[count % messages.length];
+    count++;
+  }
+
+  noBtn.addEventListener('pointerenter', dodge);
+  noBtn.addEventListener('click', (e) => { e.preventDefault(); dodge(); });
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(); }, {passive:false});
+
+  yesBtn.addEventListener('click', () => {
+    page1.classList.add('hidden');
+    page2.classList.remove('hidden');
+    document.title = '油頭皮皮與胖嘟嘟土撥鼠的浪漫約會';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  nextBtn.addEventListener('click', () => {
+    page2.classList.add('hidden');
+    page3.classList.remove('hidden');
+    document.title = '一起吃胖胖！';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
